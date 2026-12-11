@@ -1,14 +1,23 @@
 export default function HomePage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-8">
-      <p className="font-mono text-xs uppercase tracking-[0.08em] text-fg-subtle">
-        00 — Design tokens
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-5 py-24 sm:px-8">
+      <p className="font-mono text-label uppercase text-fg-subtle">
+        00 — Typography
       </p>
-      <h1 className="text-5xl font-semibold tracking-tight">
+      <h1 className="text-display">
         Mohan <span className="text-accent">Studio</span>
       </h1>
-      <p className="max-w-md text-center text-fg-muted">
-        Charcoal canvas, white type, one lime signal.
+      <h2 className="text-h1">Page title · H1</h2>
+      <h3 className="text-h2">Section title · H2</h3>
+      <h4 className="text-h3">Card title · H3</h4>
+      <p className="max-w-[68ch] text-lead text-fg-muted">
+        Lead paragraph. I build Python and Django applications and teach young
+        students to code.
+      </p>
+      <p className="max-w-[68ch] text-fg-muted">
+        Body text at 16px with a 1.6 line height and a maximum line length of
+        about 68 characters, which keeps long paragraphs comfortable to read on
+        every screen size.
       </p>
       <div className="flex gap-3">
         <div className="size-12 rounded-card border border-line bg-canvas" />
@@ -16,12 +25,6 @@ export default function HomePage() {
         <div className="size-12 rounded-card border border-line bg-surface-2" />
         <div className="size-12 rounded-card bg-accent" />
       </div>
-      <a
-        href="#"
-        className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity duration-150 ease-out-quint hover:opacity-90"
-      >
-        Test focus with Tab
-      </a>
     </main>
   );
 }
