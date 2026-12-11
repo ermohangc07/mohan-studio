@@ -1,6 +1,6 @@
 export default function HomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-5 py-24 sm:px-8">
+    <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-5 py-24 sm:px-8">
       <p className="font-mono text-label uppercase text-fg-subtle">
         00 — Typography
       </p>
@@ -25,6 +25,6 @@ export default function HomePage() {
         <div className="size-12 rounded-card border border-line bg-surface-2" />
         <div className="size-12 rounded-card bg-accent" />
       </div>
-    </main>
+    </div>
   );
 }
