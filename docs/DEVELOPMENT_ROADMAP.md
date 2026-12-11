@@ -46,11 +46,13 @@
 | 2.4 | Fonts via `next/font` (Geist Sans/Mono) and base typography styles |
 | 2.5 | Root layout: `<html lang>`, metadata defaults, skip link, `main` landmark |
 | 2.6 | UI primitives: `Container`, `Section`, `SectionLabel`, `Button` |
-| 2.7 | `SiteHeader` + accessible `MobileMenu` (keyboard, focus, Esc) |
-| 2.8 | `SiteFooter` with real links |
-| 2.9 | Home: Hero section |
-| 2.10 | Home: remaining sections with placeholder-free real content where available |
-| 2.11 | Connect repo to Vercel → first deploy on a `*.vercel.app` URL; learn preview deployments |
+| 2.7–2.8 | Reserved (numbering kept in step with the working plan) |
+| 2.9 | `SiteHeader` + accessible `MobileMenu` (keyboard, focus, Esc) |
+| 2.9b | Nav accessibility fixes from code review (F4, F5, F11, F12): close menu on focus-out and route change, non-colour active-link cue, stable "Menu" label, 44 px link targets |
+| 2.9c | Repo hygiene and docs sync from code review (F6, F7, F9, F10, F14) |
+| 2.10 | `SiteFooter` with real links |
+| 2.11 | Home: Hero section and remaining sections with placeholder-free real content where available |
+| 2.12 | Connect repo to Vercel → first deploy on a `*.vercel.app` URL; learn preview deployments |
 
 ## Phase 3 — Frontend pages
 | Task | Focus |
@@ -71,7 +73,7 @@
 ## Phase 4 — Backend (FastAPI)
 | Task | Focus |
 |---|---|
-| 4.1 | `backend/` Python 3.12 venv; activate in PowerShell; `pip install` FastAPI + uvicorn; `requirements.txt` / `pyproject.toml` |
+| 4.1 | `backend/` with the `mohan-studio` conda environment (Python 3.12): `conda create -n mohan-studio python=3.12`, `conda activate mohan-studio` in PowerShell; `pip install` FastAPI + uvicorn; `requirements.txt` / `pyproject.toml` |
 | 4.2 | Minimal `app/main.py`; run locally; explore `/docs` |
 | 4.3 | Project structure (routers, schemas, core/config with `pydantic-settings`) |
 | 4.4 | `GET /v1/health` + first pytest test |

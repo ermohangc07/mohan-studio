@@ -13,13 +13,11 @@
 | Tool | Version / requirement | Source |
 | --- | --- | --- |
 | Next.js | ✅ 16.5 (released 2 Dec 2026) — we install `next@latest` and pin what we get | [Next.js 16.5 release notes](https://nextjs.org/blog/next-16-5) |
-| Next.js | ✅ 16.5 (released 2 Dec 2026) — we install `next@latest` and pin what we get | [Next.js 16.5 release notes](https://nextjs.org/blog/next-16-5) |
 | Node.js | ✅ Next.js 16 needs **≥ 20.9.0**; 💡 install the current **LTS** | [Next.js 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16) |
 | TypeScript | ✅ ≥ 5.1 required by Next.js 16 | same |
 | React | ✅ Next.js 16 App Router ships React 19.2 features | same |
 | Bundler | ✅ Turbopack is the default for `next dev` and `next build` | same |
 | Linting | ✅ `next lint` was removed; use ESLint CLI (flat config) directly | same |
-| Tailwind CSS | ✅ v4.3. `create-next-app` 16.5 wires it through the **`@tailwindcss/turbopack`** loader in `next.config.ts` (`turbopack.rules`), not `postcss.config.mjs` (verified 11 Dec 2026). `@import "tailwindcss"` in `globals.css`; no `tailwind.config.js` | [Tailwind CSS installation guide](https://tailwindcss.com/docs/installation/framework-guides/nextjs) |
 | Tailwind CSS | ✅ v4.3. `create-next-app` 16.5 wires it through the **`@tailwindcss/turbopack`** loader in `next.config.ts` (`turbopack.rules`), not `postcss.config.mjs` (verified 11 Dec 2026). `@import "tailwindcss"` in `globals.css`; no `tailwind.config.js` | [Tailwind CSS installation guide](https://tailwindcss.com/docs/installation/framework-guides/nextjs) |
 | FastAPI | ✅ 0.167.0 (10 Dec 2026). Still 0.x, so we **pin the exact version** | [FastAPI release notes](https://fastapi.tiangolo.com/release-notes/) · [deployment versions](https://fastapi.tiangolo.com/deployment/versions/) |
 | Python | ✅ Vercel supports 3.12 (default), 3.13, 3.14 → 💡 use **3.12** everywhere | [Vercel Python runtime](https://vercel.com/docs/functions/runtimes/python) |
@@ -125,9 +123,11 @@ Exact patch versions are recorded in `pnpm-lock.yaml` and the Python lock file w
 | Accessibility | axe DevTools, Lighthouse, keyboard + NVDA pass on Windows | WCAG 2.2 AA |
 | Lint/format | ESLint (flat config) + Prettier; Ruff for Python | Consistent style; Ruff replaces flake8/isort/black in one tool |
 
-## ADR-15 Python tooling on Windows: **`venv` + `pip`** (with `uv` as an option)
+## ADR-15 Python tooling on Windows: **conda environment + `pip`** (with `uv` as an option)
 
-- 💡 You asked for "Python virtual environments": we'll start with the standard `python -m venv .venv` and `pip`, because it teaches the fundamentals and Vercel reads `requirements.txt` or `pyproject.toml`. `uv` is a faster modern alternative we can switch to once you're comfortable.
+- ✔ Decided: the Python 3.12 interpreter comes from a conda environment named `mohan-studio` (`conda create -n mohan-studio python=3.12`, then `conda activate mohan-studio`).
+- Packages are installed with `pip` from `requirements.txt` / `pyproject.toml`, because those are the files Vercel reads; conda only provides the interpreter, so local and production installs stay the same.
+- Alternative: a `backend/.venv` created from that same Python (`python -m venv .venv`) is also acceptable. `uv` is a faster modern alternative we can switch to once you're comfortable.
 
 ## Items to re-verify at the time we use them
 
