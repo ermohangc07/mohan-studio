@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type FocusEvent, useEffect, useRef, useState } from "react";
 import { navItems } from "@/content/navigation";
 import { cn } from "@/lib/cn";
 
@@ -11,6 +11,15 @@ export function MainNav() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Close the menu when the page changes (for example the browser Back
+  // button). We remember the last pathname and compare during render,
+  // which React recommends instead of calling setState inside useEffect.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsOpen(false);
+  }
 
   // While the mobile menu is open, the Escape key closes it and returns
   // keyboard focus to the Menu button.
@@ -32,8 +41,16 @@ export function MainNav() {
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
+  // Close the menu when keyboard focus moves outside the <nav>.
+  // relatedTarget is the element receiving focus (null if none).
+  function handleBlur(event: FocusEvent<HTMLElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIsOpen(false);
+    }
+  }
+
   return (
-    <nav aria-label="Main">
+    <nav aria-label="Main" onBlur={handleBlur}>
       {/* Desktop: visible from the md breakpoint (768px) up */}
       <ul className="hidden items-center gap-8 md:flex">
         {navItems.map((item) => (
@@ -42,8 +59,10 @@ export function MainNav() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "text-sm transition-colors duration-150 ease-out-quint hover:text-fg",
-                isActive(item.href) ? "text-fg" : "text-fg-muted",
+                "inline-flex min-h-11 items-center text-sm transition-colors duration-150 ease-out-quint hover:text-fg",
+                isActive(item.href)
+                  ? "text-fg underline decoration-accent decoration-2 underline-offset-8"
+                  : "text-fg-muted",
               )}
             >
               {item.label}
@@ -61,7 +80,7 @@ export function MainNav() {
         onClick={() => setIsOpen((open) => !open)}
         className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm font-medium md:hidden"
       >
-        {isOpen ? "Close" : "Menu"}
+        Menu
       </button>
 
       <div
@@ -78,7 +97,9 @@ export function MainNav() {
                 onClick={() => setIsOpen(false)}
                 className={cn(
                   "block py-3 text-h3",
-                  isActive(item.href) ? "text-accent" : "text-fg",
+                  isActive(item.href)
+                    ? "text-accent underline decoration-accent decoration-2 underline-offset-8"
+                    : "text-fg",
                 )}
               >
                 {item.label}
