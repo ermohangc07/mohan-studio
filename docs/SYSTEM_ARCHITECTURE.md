@@ -47,11 +47,11 @@ mohan-studio/                      ← one GitHub repo
 │  │  ├─ photography/page.tsx
 │  │  ├─ contact/page.tsx
 │  │  ├─ sitemap.ts · robots.ts · opengraph-image.tsx · not-found.tsx
-│  ├─ components/                  ← ui/ (Button…) and sections/ (Hero…)
-│  ├─ content/                     ← projects.ts, experience.ts, skills.ts, gallery.ts (typed data)
-│  ├─ lib/                         ← api client, env validation, utils
+│  ├─ components/                  ← ui/ (Button…), layout/ (SiteHeader, MainNav) and sections/ (Hero…)
+│  ├─ content/                     ← navigation.ts, projects.ts, experience.ts, skills.ts, gallery.ts (typed data)
+│  ├─ lib/                         ← cn.ts (class-name helper), api client, env validation
 │  ├─ public/                      ← cv.pdf, images/
-│  └─ package.json · tsconfig.json · next.config.ts · postcss.config.mjs
+│  └─ package.json · pnpm-workspace.yaml · tsconfig.json · next.config.ts (Tailwind via the @tailwindcss/turbopack loader; no postcss.config.mjs)
 ├─ backend/                        ← Vercel project "api" (Root Directory = backend)
 │  ├─ app/
 │  │  ├─ main.py                   ← FastAPI() instance named `app`, CORS, routers

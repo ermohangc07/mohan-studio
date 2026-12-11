@@ -6,7 +6,7 @@ Personal portfolio website of **Mohan G.C.**: Computer Engineering graduate (res
 
 ## Status
 
-In development. Currently in **Phase 1: environment and repository setup**. See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md).
+In development. Currently in **Phase 2: frontend foundation**. See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Tech stack
 

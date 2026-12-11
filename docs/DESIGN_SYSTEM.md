@@ -38,7 +38,10 @@ Contrast ratios were computed against the background with the WCAG 2.x formula.
 | `text-subtle` | `#8A8A93` | Meta labels, captions | **5.8 : 1** ✅ AA |
 | `accent` | `#B8F36B` | Links, focus ring, active nav, one highlight per section | **15.1 : 1** ✅ |
 | `accent-ink` | `#0A0A0B` | Text on accent buttons | **15.1 : 1** ✅ |
-| `danger` | `#F87171` | Form errors | (verify in Phase 2) |
+| `danger` | `#F87171` | Form errors | **7.2 : 1** ✅ |
+
+**Token names in code.** `globals.css` uses shorter names on purpose; the Tailwind classes follow the code name (e.g. `bg-canvas`, `text-fg-muted`, `border-line`):
+`bg` → `canvas` · `surface` → `surface` · `surface-2` → `surface-2` · `border` → `line` · `border-strong` → `line-strong` · `text` → `fg` · `text-muted` → `fg-muted` · `text-subtle` → `fg-subtle` · `accent` → `accent` · `accent-ink` → `accent-ink` · `danger` → `danger`.
 
 **Rules**
 - Accent covers **< 5 %** of any screen. If everything is lime, nothing is.
@@ -68,7 +71,7 @@ Because Geist is also Vercel's typeface, originality comes from layout, colour a
 
 ## 5. Space, layout, shape
 - **Spacing scale:** 4-px base (Tailwind default). Section vertical padding: 96 px mobile, 160 px desktop.
-- **Container:** max 1200 px content, 1440 px for gallery; side padding 20 px → 32 px.
+- **Container:** max 1152 px content (Tailwind `max-w-6xl`), 1440 px for gallery; side padding 20 px → 32 px.
 - **Grid:** 4 columns mobile, 8 tablet, 12 desktop.
 - **Radius:** 12 px cards, 999 px pills/buttons, 4 px inputs. Images: 8 px.
 - **Elevation:** no drop shadows on dark; depth comes from `surface` layers + 1 px `border` + an inset top highlight `rgba(255,255,255,0.04)`.
