@@ -41,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SiteHeader />
         <main
           id="main-content"
           tabIndex={-1}
