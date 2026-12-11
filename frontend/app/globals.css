@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─────────────────────────────────────────────────────────────
+   Mohan Studio design tokens  (source: docs/DESIGN_SYSTEM.md)
+   Every variable in @theme becomes Tailwind utility classes:
+     --color-surface  → bg-surface, text-surface, border-surface
+     --radius-card    → rounded-card
+     --ease-out-quint → ease-out-quint
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Backgrounds (darkest → lightest) */
+  --color-canvas: #0a0a0b;
+  --color-surface: #141416;
+  --color-surface-2: #1c1c1f;
+
+  /* Lines */
+  --color-line: #26262b;
+  --color-line-strong: #3f3f46;
+
+  /* Text */
+  --color-fg: #f5f5f4;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #8a8a93;
+
+  /* Brand signal + states */
+  --color-accent: #b8f36b;
+  --color-accent-ink: #0a0a0b;
+  --color-danger: #f87171;
+
+  /* Shape */
+  --radius-card: 12px;
+  --radius-image: 8px;
+
+  /* Motion */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Fonts: variables are created by next/font in app/layout.tsx */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    scroll-padding-top: 5rem;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Respect users who ask their OS for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
