@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,13 +16,42 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mohangc.com.np"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Mohan G.C. — Mohan Studio",
+    default: "Mohan G.C. — Computer Engineer & Python Developer",
     template: "%s · Mohan G.C.",
   },
-  description:
-    "Portfolio of Mohan G.C., a Computer Engineering graduate from Kathmandu, Nepal: Python and Django projects, coding and robotics teaching, and photography.",
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Mohan G.C.",
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+// Structured data so search engines understand who the site is about.
+// Every field comes from the resume (content/site.ts).
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kathmandu",
+    addressCountry: "NP",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "National College of Engineering (IOE), Talchikhel",
+  },
+  knowsAbout: ["Python", "Django", "REST APIs", "Machine Learning", "Photography"],
+  sameAs: [site.github.url],
 };
 
 export const viewport: Viewport = {
@@ -49,6 +80,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {children}
         </main>
+        <SiteFooter />
+        <script
+          type="application/ld+json"
+          // JSON.stringify output is safe here: the data is our own constant.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );
