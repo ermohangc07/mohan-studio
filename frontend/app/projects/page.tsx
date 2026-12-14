@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactCta } from "@/components/home/contact-cta";
 import { ProjectCard } from "@/components/projects/project-card";
 import { PageHeader } from "@/components/ui/page-header";
+import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { projects } from "@/content/projects";
 
@@ -26,13 +27,13 @@ export default function ProjectsPage() {
         intro="Each project has a short case study: what it does, my role, the stack, and what I built."
       />
       <Section>
-        <ul className="grid gap-5 md:grid-cols-2">
+        <Reveal as="ul" stagger className="grid gap-5 md:grid-cols-2">
           {projects.map((project, i) => (
             <li key={project.slug}>
               <ProjectCard project={project} frame={i + 1} headingLevel="h2" />
             </li>
           ))}
-        </ul>
+        </Reveal>
       </Section>
       <ContactCta index="03" />
     </>

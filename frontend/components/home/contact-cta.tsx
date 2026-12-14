@@ -1,13 +1,15 @@
 import { ArrowUpRightIcon, MailIcon } from "@/components/icons";
 import { Container } from "@/components/ui/container";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionLabel } from "@/components/ui/section-label";
 import { site } from "@/content/site";
 
 /** Closing call to action used on Home and inner pages. */
 export function ContactCta({ index = "05" }: { index?: string }) {
   return (
-    <section className="border-t border-line py-24 sm:py-32">
+    <section className="border-t border-line py-20 sm:py-28">
       <Container>
+        <Reveal>
         <SectionLabel index={index}>Contact</SectionLabel>
         <h2 className="mt-6 max-w-3xl text-h1">
           Have an internship, a project or a question
@@ -38,6 +40,7 @@ export function ContactCta({ index = "05" }: { index?: string }) {
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
+        </Reveal>
       </Container>
     </section>
   );

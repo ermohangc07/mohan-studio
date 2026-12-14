@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/home/contact-cta";
 import { ArrowRightIcon } from "@/components/icons";
+import { ProjectPreview } from "@/components/projects/project-preview";
+import { Viewfinder } from "@/components/ui/viewfinder";
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Tag } from "@/components/ui/tag";
@@ -60,6 +62,9 @@ export default async function ProjectPage({
             <p className="mt-6 max-w-[62ch] text-lead text-fg-muted">
               {project.summary}
             </p>
+            <Viewfinder className="mt-12 p-3 sm:mt-16 sm:p-5">
+              <ProjectPreview project={project} size="hero" priority />
+            </Viewfinder>
           </Container>
         </header>
 
