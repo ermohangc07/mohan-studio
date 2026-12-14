@@ -15,4 +15,9 @@ export const site = {
   description:
     "Portfolio of Mohan G.C., a Computer Engineering student from Kathmandu, Nepal (course completed, results awaited): Python and Django projects, coding and robotics teaching, and photography.",
   languages: ["English (fluent)", "Nepali (fluent)", "Hindi (basic)"],
+  /**
+   * Path of a portrait photo in public/, for example "/images/portrait.jpg".
+   * While it is undefined the hero shows a monogram in a viewfinder instead.
+   */
+  portrait: undefined as string | undefined,
 } as const;

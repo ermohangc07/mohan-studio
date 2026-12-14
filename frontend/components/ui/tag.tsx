@@ -11,7 +11,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-line px-3 py-1 font-mono text-[0.6875rem] tracking-wide text-fg-muted",
+        "inline-flex items-center rounded-full border border-line px-3 py-1.5 font-mono text-[0.75rem] tracking-wide text-fg-muted",
         className,
       )}
     >

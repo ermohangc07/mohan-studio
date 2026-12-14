@@ -58,7 +58,7 @@
   --text-lead: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem);
   --text-lead--line-height: 1.6;
 
-  --text-label: 0.75rem;
+  --text-label: 0.8125rem;
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.08em;
   --text-label--font-weight: 500;
@@ -130,4 +130,84 @@
 
 .hero-rise {
   animation: hero-rise 600ms var(--ease-out-quint) both;
+}
+
+/* Hero portrait: the autofocus square breathes slowly, like a camera
+   hunting for focus. */
+@keyframes focus-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.94);
+    opacity: 0.5;
+  }
+}
+
+.focus-pulse {
+  animation: focus-pulse 3.2s ease-in-out infinite;
+}
+
+/* Project previews: bars of an audio waveform rise and fall. */
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: bottom;
+  animation: wave 1.2s ease-in-out infinite;
+}
+
+/* Scroll reveal (components/ui/reveal.tsx). Content is only hidden once
+   JavaScript has marked it as "waiting", so it is always visible without
+   JavaScript, and reduced-motion users never see it hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="waiting"] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  [data-reveal] {
+    transition:
+      opacity 600ms var(--ease-out-quint),
+      transform 600ms var(--ease-out-quint);
+  }
+}
+
+/* Cards with a soft light that follows the pointer (spotlight-card.tsx).
+   --spot-x / --spot-y are set from JavaScript on pointer move. */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(184 243 107 / 0.07),
+    transparent 70%
+  );
+  transition: opacity 300ms var(--ease-out-quint);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Footer: very large outlined wordmark. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line-strong);
 }
