@@ -9,7 +9,7 @@ description = "FastAPI backend for mohangc.com.np: contact form, admin auth and 
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.120",
-  "sqlalchemy>=2.0.40",
+  "sqlalchemy>=2.0.40,<2.1",
   "psycopg[binary]>=3.2",
   "alembic>=1.15",
   "pydantic-settings>=2.8",
