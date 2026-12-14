@@ -4,7 +4,10 @@ import { ContactCta } from "@/components/home/contact-cta";
 import { FilmStrip } from "@/components/photography/film-strip";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
-import { photos } from "@/content/photos";
+import { getPhotos } from "@/lib/api";
+
+// Refresh from the API at least hourly (admin edits refresh it immediately).
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Photography",
@@ -13,7 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/photography" },
 };
 
-export default function PhotographyPage() {
+export default async function PhotographyPage() {
+  const photos = await getPhotos();
   return (
     <>
       <PageHeader
@@ -24,7 +28,11 @@ export default function PhotographyPage() {
             Seeing in frames<span className="text-accent">.</span>
           </>
         }
-        intro="I trained in photography and videography at Idea Media Training Nepal. I am selecting and editing my best work for this gallery; it will appear here soon."
+        intro={
+          photos.length > 0
+            ? "I trained in photography and videography at Idea Media Training Nepal. These are some of my own photographs."
+            : "I trained in photography and videography at Idea Media Training Nepal. I am selecting and editing my best work for this gallery; it will appear here soon."
+        }
       />
       <Section>
         {photos.length > 0 ? (

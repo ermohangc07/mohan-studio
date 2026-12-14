@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    // Photos uploaded through the admin panel live in Vercel Blob.
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
   // We write our own code, so don't auto-generate agent instruction files.
   agentRules: false,
   experimental: {

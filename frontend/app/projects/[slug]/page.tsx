@@ -8,12 +8,15 @@ import { Viewfinder } from "@/components/ui/viewfinder";
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Tag } from "@/components/ui/tag";
-import { getProject, projects } from "@/content/projects";
+import { getProject, getProjects } from "@/lib/api";
 
-// Build one static page per project; any other slug is a 404.
-export const dynamicParams = false;
+// Refresh from the API at least hourly (admin edits refresh it immediately).
+export const revalidate = 3600;
 
-export function generateStaticParams() {
+// Pre-build known projects; new ones added in the admin panel are built on
+// first visit. Unknown slugs still 404.
+export async function generateStaticParams() {
+  const projects = await getProjects();
   return projects.map((project) => ({ slug: project.slug }));
 }
 
@@ -21,7 +24,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) return {};
   return {
     title: project.title,
@@ -34,7 +37,8 @@ export default async function ProjectPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const projects = await getProjects();
+  const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   const index = projects.indexOf(project);

@@ -4,7 +4,10 @@ import { ProjectCard } from "@/components/projects/project-card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
-import { projects } from "@/content/projects";
+import { getProjects } from "@/lib/api";
+
+// Refresh from the API at least hourly (admin edits refresh it immediately).
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -13,7 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjects();
   return (
     <>
       <PageHeader

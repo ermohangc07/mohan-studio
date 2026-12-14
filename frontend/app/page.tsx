@@ -11,7 +11,10 @@ import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionLabel } from "@/components/ui/section-label";
 import { timeline } from "@/content/experience";
-import { projects } from "@/content/projects";
+import { getProjects } from "@/lib/api";
+
+// Refresh from the API at least hourly (admin edits refresh it immediately).
+export const revalidate = 3600;
 
 function SectionHead({
   index,
@@ -43,7 +46,8 @@ function SectionHead({
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const projects = await getProjects();
   return (
     <>
       <Hero />
