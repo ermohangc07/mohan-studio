@@ -12,6 +12,14 @@ export const site = {
     handle: "ermohangc07",
     url: "https://github.com/ermohangc07",
   },
+  linkedin: {
+    handle: "ermohangc07",
+    url: "https://linkedin.com/in/ermohangc07",
+  },
+  /** Kathmandu, shown as the marker label on the footer's 3D terrain. */
+  coordinates: "27.7172° N, 85.3240° E",
+  /** Shows an "Available for work" badge in the footer. Set to false to hide it. */
+  availableForWork: true,
   description:
     "Portfolio of Mohan G.C., a Computer Engineering student from Kathmandu, Nepal (course completed, results awaited): Python and Django projects, coding and robotics teaching, and photography.",
   languages: ["English (fluent)", "Nepali (fluent)", "Hindi (basic)"],

@@ -129,6 +129,13 @@ Exact patch versions are recorded in `pnpm-lock.yaml` and the Python lock file w
 - Packages are installed with `pip` from `requirements.txt` / `pyproject.toml`, because those are the files Vercel reads; conda only provides the interpreter, so local and production installs stay the same.
 - Alternative: a `backend/.venv` created from that same Python (`python -m venv .venv`) is also acceptable. `uv` is a faster modern alternative we can switch to once you're comfortable.
 
+## ADR-16 3D graphics: **three.js**, for the footer terrain only
+
+- ✔ Decided (20 Dec 2026): the footer shows a wireframe Himalayan ridge drawn with three.js (`components/layout/footer-terrain.tsx`). This revises ADR-02's "no motion library" for this one place.
+- **Why three.js:** the most widely used WebGL library, with no React wrapper needed for a single scene, typed via `@types/three`.
+- **Alternatives:** React Three Fiber (nicer for many scenes, but adds two more packages for one); a pre-rendered video (heavier, not interactive); plain SVG lines (no real depth).
+- **Rules that keep it cheap:** `import("three")` runs only when the footer is about to appear, so other pages load as before; rendering pauses off screen and in hidden tabs; pixel ratio is capped at 1.5; reduced-motion users get a still frame; no WebGL means no scene and no error.
+
 ## Items to re-verify at the time we use them
 
 - Exact pnpm installation method on Windows (Phase 1).
