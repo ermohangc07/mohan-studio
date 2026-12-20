@@ -84,6 +84,7 @@ Because Geist is also Vercel's typeface, originality comes from layout, colour a
 | Duration | 150 ms micro (hover, press) · 300 ms component · 600 ms section reveal max |
 | Easing | `cubic-bezier(0.22, 1, 0.36, 1)` (ease-out-quint style) |
 | Implementation | CSS transitions plus one small `useInView` hook (built on the browser's `IntersectionObserver`) for section reveals; **no animation library in v1**. React View Transitions (stable in Next.js 16 per docs) can be explored for page transitions in Phase 3. |
+| Exception: footer terrain | One decorative WebGL scene (three.js, see ADR-16): a wireframe Himalayan ridge behind the footer wordmark with a lime Kathmandu marker. It scans in once, then drifts slowly and tilts slightly with the mouse (it never follows the cursor). Loaded only near the footer, paused off screen, a still frame under reduced motion, and absent without WebGL. |
 | Accessibility | All non-essential motion disabled under `prefers-reduced-motion: reduce` |
 | Budget | Max one animated element group per viewport |
 
